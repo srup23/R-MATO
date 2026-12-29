@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RİMATO — 100% Hilli Stil</title>
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --surface: #fffcf7;
+      --surface-2: #ede1d2;
+      --ink: #181411;
+      --muted: #685e55;
+      --accent: #e85d1a;
+      --accent-dark: #b9420a;
+      --border: rgba(24, 20, 17, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(232, 93, 26, 0.18), transparent 42%),
+        radial-gradient(circle at 10% 35%, rgba(24, 20, 17, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    /* Perde Açılış Animasyonu */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--ink);
+      color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain.hide {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .curtain-brand {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: #ff8a4c;
+    }
+
+    .curtain-sub {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    /* Üst Bar + Dil Seçici */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: 14px;
+    }
+
+    .brand-mini img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #181411;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* 3D Hero Kartı */
+    .perspective {
+      perspective: 1100px;
+      margin-bottom: 18px;
+    }
+
+    .hero-3d {
+      position: relative;
+      background: linear-gradient(145deg, #fffdf9, #f3e4d2);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 45px rgba(24, 20, 17, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      overflow: hidden;
+    }
+
+    .hero-3d::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at var(--gx, 70%) var(--gy, 20%), rgba(232, 93, 26, 0.24), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transform: translateZ(24px);
+    }
+
+    .hero-3d h1 {
+      font-size: 36px;
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-top: 12px;
+      transform: translateZ(36px);
+    }
+
+    .hero-3d p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+      max-width: 390px;
+      transform: translateZ(20px);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      transform: translateZ(28px);
+    }
+
+    .btn {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(232, 93, 26, 0.3);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Marka Övgü Şeridi */
+    .praise-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .praise-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .praise-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    .praise-box span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Başlık */
+    .sec-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 4px 2px 12px;
+    }
+
+    .sec-title h2 {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .sec-title small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* 3D Ürün Kartları */
+    .grid-3d {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-3d-wrap {
+      perspective: 1000px;
+    }
+
+    .card-3d {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(24, 20, 17, 0.09);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+      opacity: 0;
+      transform: translateY(28px) rotateX(6deg);
+    }
+
+    .card-3d.in-view {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .price-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-name {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .order-link {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Marka Hakkında */
+    .about-box {
+      margin-top: 22px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 26px;
+      padding: 20px;
+    }
+
+    .about-box h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ff9a62;
+      margin-bottom: 8px;
+    }
+
+    .about-box p {
+      font-size: 13px;
+      color: #e6dfd6;
+      line-height: 1.55;
+    }
+
+    /* Lokasyon & Telefon */
+    .loc-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+    }
+
+    .loc-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .loc-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .loc-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .loc-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .loc-val a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Alt Bar */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(246, 239, 230, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+    }
+
+    .dock-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Açılış Perdesi -->
+  <div class="curtain" id="curtain">
+    <div class="curtain-brand">RİMATO</div>
+    <div class="curtain-sub">100% Hilli Stil · Aşgabat</div>
+  </div>
+
+  <main class="wrap">
+    <!-- Üst Dil Seçici -->
+    <div class="topbar">
+      <div class="brand-mini">
+        <img src="logo.png" alt="RİMATO Logo" />
+        <span>RİMATO</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="tk" onclick="setLang('tk')">TM</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+
+    <!-- 3D Hero -->
+    <div class="perspective">
+      <header class="hero-3d" id="hero3d">
+        <span class="hero-tag" data-i18n="heroTag">100% Hilli Kolleksiýa</span>
+        <h1>RİMATO</h1>
+        <p data-i18n="heroDesc">
+          Saýlanan brendler, arassa tikiliş we 100% hilli eşikler. Aşgabatda göni görüp, geýip barlap saýlaň.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#products" data-i18n="ctaCatalog">Harytlary gör</a>
+          <a class="btn btn-dark" href="tel:+993863258648" data-i18n="ctaCall">Jaň et</a>
+        </div>
+      </header>
+    </div>
+
+    <!-- Marka Övgü -->
+    <section class="praise-strip">
+      <div class="praise-box">
+        <strong>100%</strong>
+        <span data-i18n="p1">Hilli Mata</span>
+      </div>
+      <div class="praise-box">
+        <strong>TOP</strong>
+        <span data-i18n="p2">Trend Modeller</span>
+      </div>
+      <div class="praise-box">
+        <strong>VIP</strong>
+        <span data-i18n="p3">Ýerinde Saýlaw</span>
+      </div>
+    </section>
+
+    <!-- Ürünler -->
+    <section id="products">
+      <div class="sec-title">
+        <h2 data-i18n="catalogTitle">Saýlanan Modeller</h2>
+        <small data-i18n="catalogHint">3D kart · Basyp ulalt</small>
+      </div>
+
+      <div class="grid-3d">
+        <!-- Ürün 1 -->
+        <div class="card-3d-wrap">
+          <article class="card-3d tilt-card">
+            <div class="card-media" onclick="openLb('urun1.png')">
+              <img src="urun1.png" alt="Polo Ralph Lauren" />
+              <div class="price-badge">850 TMT</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-name">Polo Ralph Lauren</div>
+                <div class="card-note" data-i18n="n1">100% hilli · Klassiki we şyk</div>
+              </div>
+              <a class="order-link" href="tel:+993863258648" data-i18n="order">Sargyt</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ürün 2 -->
+        <div class="card-3d-wrap">
+          <article class="card-3d tilt-card">
+            <div class="card-media" onclick="openLb('urun2.png')">
+              <img src="urun2.png" alt="Balon Kurtka" />
+              <div class="price-badge">220 TMT</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-name" data-i18n="u2">Balon Kurtka</div>
+                <div class="card-note" data-i18n="n2">100% hilli · Ýyly we ýeňil</div>
+              </div>
+              <a class="order-link" href="tel:+993863258648" data-i18n="order">Sargyt</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ürün 3 -->
+        <div class="card-3d-wrap">
+          <article class="card-3d tilt-card">
+            <div class="card-media" onclick="openLb('urun3.png')">
+              <img src="urun3.png" alt="Nike Futbolka" />
+              <div class="price-badge">120 TMT</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-name" data-i18n="u3">Nike Futbolka</div>
+                <div class="card-note" data-i18n="n3">100% hilli · Gündelik sport</div>
+              </div>
+              <a class="order-link" href="tel:+993863258648" data-i18n="order">Sargyt</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marka Övgüsü -->
+    <section class="about-box">
+      <h3 data-i18n="aboutTitle">RİMATO — Hil Sözü</h3>
+      <p data-i18n="aboutBody">
+        RİMATO tötänleýin däl: her bir eşik matasynyň dykyzlygy, reňk durnuklylygy we biçüwi boýunça seçilip alynýar. Özüňize ynam berýän 100% hilli görnüşi şu ýerden saýlaň.
+      </p>
+    </section>
+
+    <!-- Adres & Telefon -->
+    <section class="loc-card">
+      <div class="loc-row">
+        <div class="loc-lbl" data-i18n="addrLbl">Salgymyz</div>
+        <div class="loc-val" data-i18n="addrVal">Aşgabat ş., Büzmeýin — Akdaşaýak</div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-lbl" data-i18n="phoneLbl">Telefon</div>
+        <div class="loc-val"><a href="tel:+993863258648">+993 8 63 25 86 48</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Sabit Bar -->
+  <nav class="dock">
+    <div class="dock-inner">
+      <a class="btn btn-accent" href="tel:+993863258648" data-i18n="dockCall">📞 Jaň etmek</a>
+      <a class="btn btn-dark" href="#products" data-i18n="dockTop">↑ Modeller</a>
+    </div>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lb" onclick="closeLb()">
+    <img id="lbImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const i18n = {
+      tk: {
+        heroTag: "100% Hilli Kolleksiýa",
+        heroDesc: "Saýlanan brendler, arassa tikiliş we 100% hilli eşikler. Aşgabatda göni görüp, geýip barlap saýlaň.",
+        ctaCatalog: "Harytlary gör",
+        ctaCall: "Jaň et",
+        p1: "Hilli Mata",
+        p2: "Trend Modeller",
+        p3: "Ýerinde Saýlaw",
+        catalogTitle: "Saýlanan Modeller",
+        catalogHint: "3D kart · Basyp ulalt",
+        u2: "Balon Kurtka",
+        u3: "Nike Futbolka",
+        n1: "100% hilli · Klassiki we şyk",
+        n2: "100% hilli · Ýyly we ýeňil",
+        n3: "100% hilli · Gündelik sport",
+        order: "Sargyt",
+        aboutTitle: "RİMATO — Hil Sözü",
+        aboutBody: "RİMATO tötänleýin däl: her bir eşik matasynyň dykyzlygy, reňk durnuklylygy we biçüwi boýunça seçilip alynýar. Özüňize ynam berýän 100% hilli görnüşi şu ýerden saýlaň.",
+        addrLbl: "Salgymyz",
+        addrVal: "Aşgabat ş., Büzmeýin — Akdaşaýak",
+        phoneLbl: "Telefon",
+        dockCall: "📞 Jaň etmek",
+        dockTop: "↑ Modeller"
+      },
+      en: {
+        heroTag: "100% Quality Collection",
+        heroDesc: "Curated brands, clean stitching, and 100% quality apparel. Inspect and try on directly in Ashgabat.",
+        ctaCatalog: "View items",
+        ctaCall: "Call now",
+        p1: "Quality Fabric",
+        p2: "Trending Cuts",
+        p3: "In-Store Fit",
+        catalogTitle: "Featured Pieces",
+        catalogHint: "3D card · Tap to zoom",
+        u2: "Puffer Jacket",
+        u3: "Nike T-Shirt",
+        n1: "100% quality · Classic & sharp",
+        n2: "100% quality · Warm & light",
+        n3: "100% quality · Everyday sport",
+        order: "Order",
+        aboutTitle: "RİMATO — Quality Promise",
+        aboutBody: "RİMATO is built on standards: every garment is selected for fabric density, color fastness, and silhouette. Wear 100% quality with confidence.",
+        addrLbl: "Address",
+        addrVal: "Ashgabat, Buzmeyin — Akdashayak",
+        phoneLbl: "Phone",
+        dockCall: "📞 Call Us",
+        dockTop: "↑ Models"
+      },
+      ru: {
+        heroTag: "100% Качественная Коллекция",
+        heroDesc: "Отобранные бренды, аккуратный пошив и 100% качественная одежда. Примерка в Ашхабаде.",
+        ctaCatalog: "Смотреть товары",
+        ctaCall: "Позвонить",
+        p1: "Качество ткани",
+        p2: "Тренды",
+        p3: "Примерка",
+        catalogTitle: "Избранные модели",
+        catalogHint: "3D-карточка · Нажмите",
+        u2: "Дутая куртка",
+        u3: "Футболка Nike",
+        n1: "100% качество · Классика и стиль",
+        n2: "100% качество · Тепло и легко",
+        n3: "100% качество · Спорт на каждый день",
+        order: "Заказ",
+        aboutTitle: "RİMATO — Гарантия качества",
+        aboutBody: "RİMATO — это выбор без компромиссов: плотность ткани, стойкость цвета и посадка проверяются заранее. Носите 100% качество уверенно.",
+        addrLbl: "Адрес",
+        addrVal: "г. Ашхабад, Бюзмейн — Акдашаяк",
+        phoneLbl: "Телефон",
+        dockCall: "📞 Позвонить",
+        dockTop: "↑ Модели"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.tk;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // Perde açılışı
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("curtain").classList.add("hide"), 450);
+    });
+
+    // Kaydırma animasyonu
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in-view");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".tilt-card").forEach(c => io.observe(c));
+
+    // 3D Tilt (Dokunmatik & Fare)
+    function bindTilt(el, maxDeg) {
+      function move(clientX, clientY) {
+        const r = el.getBoundingClientRect();
+        const x = (clientX - r.left) / r.width - 0.5;
+        const y = (clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateY(${x * maxDeg}deg) rotateX(${-y * maxDeg}deg)`;
+        el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+        el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+      }
+      el.addEventListener("pointermove", e => move(e.clientX, e.clientY));
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+    bindTilt(document.getElementById("hero3d"), 9);
+    document.querySelectorAll(".tilt-card").forEach(c => bindTilt(c, 7));
+
+    function openLb(src) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lb").classList.add("open");
+    }
+    function closeLb() {
+      document.getElementById("lb").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
